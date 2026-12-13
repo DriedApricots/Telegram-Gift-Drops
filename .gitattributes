@@ -1,3 +1,4 @@
 *.patch -text
 *.mp4 binary
 *.png binary
+*.agsl linguist-language=GLSL

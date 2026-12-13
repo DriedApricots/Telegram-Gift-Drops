@@ -115,6 +115,10 @@ drops are in `TMessagesProj/src/main/java/org/telegram/ui/Stars/`, the camera ef
 `ProfileSuctionView.java` under `ui/Components/`, the beat analysis is in `ui/profilemusic/`, and the shaders are the `.agsl`
 files in `TMessagesProj/src/main/res/raw/`.
 
+The [`src`](src) folder is only for reading the code on GitHub: the files the patch adds, and `ProfileGiftsView.java`, where most
+of the drops' code is. Changes to the other files, such as the profile screen and the player, are only in `changes.patch`, so
+build from the patch.
+
 ## Credits
 
 - The original design and the iOS code belong to Telegram. The code here is under [GNU GPL v2 or later](LICENSE), like both
