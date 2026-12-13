@@ -38,7 +38,8 @@ Touch a drop and it grows under your finger. Drag it anywhere on the screen: the
 ### 3. Into the camera cutout
 
 Scroll the profile up. The avatar shrinks and darkens, a black neck reaches down from the camera cutout and pulls it in, and
-the drops spiral in after it. Scroll back, and everything comes out again. The avatar in Settings does the same.
+the drops spiral in after it, still bending what is under them. Scroll back, and everything comes out again. The avatar in
+Settings does the same.
 
 ![The avatar and the drops going into the camera cutout](screenshots/04-into-the-camera.png)
 

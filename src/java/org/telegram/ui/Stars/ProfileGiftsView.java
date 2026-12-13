@@ -1421,7 +1421,7 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
 
     private void updateLenses() {
         // no lens while the profile opens or the photo expands (iOS: none while the open runs, ProfileGiftDropView.swift:154-162)
-        final boolean allowed = host != null && !lensFailed && !isOpening && collapseProgress >= 1f && expandProgress <= 0f && isHardwareAccelerated();
+        final boolean allowed = host != null && !lensFailed && !isOpening && expandProgress <= 0f && isHardwareAccelerated();
         lensUnion.setEmpty();
         for (int pass = 0; pass < 2; ++pass) {
             final ArrayList<Drop> list = pass == 0 ? backOrder : frontOrder;

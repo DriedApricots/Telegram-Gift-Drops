@@ -1155,7 +1155,7 @@ index ebee685..ced3bef 100644
                  return;
              }
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
-index 9c844fe..b858761 100644
+index 9c844fe..68b17cf 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/ProfileActivity.java
 @@ -271,6 +271,8 @@ import org.telegram.ui.Components.Premium.ProfilePremiumCell;
@@ -1361,7 +1361,7 @@ index 9c844fe..b858761 100644
          updateProfileData(true);
  
          writeButton = new RLottieImageView(context);
-@@ -6409,6 +6450,88 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -6409,6 +6450,90 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
          };
          setupHeaderGlass();
  
@@ -1388,6 +1388,8 @@ index 9c844fe..b858761 100644
 +                            lensCapture = false;
 +                        }
 +                    }
++                    // the avatar on its way into the cutout: its neck and darkening are a view of their own
++                    drawViewForLens(canvas, suctionView);
 +                    // iOS's lens sees everything under the drop (a backdrop layer): the name, the status and the buttons too;
 +                    // the glass's capture leaves them out, so they are drawn over it here
 +                    drawViewForLens(canvas, actionBar);
@@ -1450,7 +1452,7 @@ index 9c844fe..b858761 100644
          ViewCompat.setOnApplyWindowInsetsListener(fragmentView, this::onApplyWindowInsets);
          return fragmentView;
      }
-@@ -6685,7 +6808,106 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -6685,7 +6810,106 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
          }
      }
  
@@ -1557,7 +1559,7 @@ index 9c844fe..b858761 100644
          float v = Math.min(pullUpProgress, 0.25f) / 0.25f;
          if (isTopic) {
              avatarGooey.setAlpha(1f - v);
-@@ -9350,10 +9572,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -9350,10 +9574,14 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
              }
  
              float h = openAnimationInProgress ? initialAnimationExtraHeight : extraHeight;
@@ -1572,7 +1574,7 @@ index 9c844fe..b858761 100644
  
                  if (storyView != null) {
                      storyView.invalidate();
-@@ -9613,6 +9839,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -9613,6 +9841,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                      final float intoSize = avatarGooey != null ? avatarGooey.getHiddenAvatarSizeDp() : 24f;
                      avatarScale = lerp(intoSize, 96, diff) / 100f;
                      pullUpProgress = 1.0f - diff;
@@ -1580,7 +1582,7 @@ index 9c844fe..b858761 100644
                  }
  
                  if (actionsView != null) {
-@@ -9627,7 +9854,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -9627,7 +9856,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                      storyView.invalidate();
                  }
                  if (giftsView != null) {
@@ -1593,7 +1595,7 @@ index 9c844fe..b858761 100644
                  }
                  final float nameScale = openAnimationInProgress ? AndroidUtilities.lerp(getPreviousHeaderTextScale(PREVIOUS_HEADER_TITLE), 1.12f, diff) : 1.0f + 0.12f * diff;
                  if (expandAnimator == null || !expandAnimator.isRunning()) {
-@@ -9635,6 +9866,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -9635,6 +9868,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                      avatarContainer.setScaleY(avatarScale);
                      fixAvatarImageInCenter();
                      avatarContainer.setTranslationY((float) Math.ceil(avatarY));
@@ -1606,7 +1608,7 @@ index 9c844fe..b858761 100644
  //                    if (!openAnimationInProgress) {
  //                        metaball.setVisibility(View.VISIBLE);
  //                        metaball.invalidate();
-@@ -9652,7 +9889,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -9652,7 +9891,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                      expandAnimator.removeListener(resetListener);
                      expandAnimator.addListener(resetListener);
                  }
@@ -1616,7 +1618,7 @@ index 9c844fe..b858761 100644
                  nameY = avatarBottom + dp(1.3f) + dp(7) * diff + titleAnimationsYDiff * (1f - avatarAnimationProgress);
                  onlineY = avatarBottom + dp(24) + (float) Math.floor(11 * AndroidUtilities.density) * diff;
                  final float minimizedX = openAnimationInProgress ? (prevAvatarTranslation - dp(109) + dp(48)) : -dpf2(42 + 4);
-@@ -10430,6 +10668,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -10430,6 +10670,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
      @Override
      public void onResume() {
          super.onResume();
@@ -1626,7 +1628,7 @@ index 9c844fe..b858761 100644
          if (sharedMediaLayout != null) {
              sharedMediaLayout.onResume();
          }
-@@ -10479,6 +10720,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -10479,6 +10722,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
      @Override
      public void onPause() {
          super.onPause();
@@ -1636,7 +1638,7 @@ index 9c844fe..b858761 100644
          if (undoView != null) {
              undoView.hide(true, 0);
          }
-@@ -10501,10 +10745,197 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -10501,10 +10747,197 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
  
      private final float[] giftsOffset = new float[2];
  
@@ -1835,7 +1837,7 @@ index 9c844fe..b858761 100644
          while (view != null && view != fragmentView) {
              x += view.getX();
              y += view.getY();
-@@ -10524,7 +10955,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
+@@ -10524,7 +10957,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
          if (giftsView != null && event != null) {
              // a horizontal swipe round the avatar turns the gifts
              getGiftsViewOffset(giftsOffset);
@@ -3322,7 +3324,7 @@ index 0000000..673c32b
 +    }
 +}
 diff --git a/TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java b/TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java
-index adf3397..76c94c9 100644
+index adf3397..3d1a79d 100644
 --- a/TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java
 +++ b/TMessagesProj/src/main/java/org/telegram/ui/Stars/ProfileGiftsView.java
 @@ -7,27 +7,35 @@ import static org.telegram.ui.Stars.StarsController.findAttribute;
@@ -4542,7 +4544,7 @@ index adf3397..76c94c9 100644
 +
 +    private void updateLenses() {
 +        // no lens while the profile opens or the photo expands (iOS: none while the open runs, ProfileGiftDropView.swift:154-162)
-+        final boolean allowed = host != null && !lensFailed && !isOpening && collapseProgress >= 1f && expandProgress <= 0f && isHardwareAccelerated();
++        final boolean allowed = host != null && !lensFailed && !isOpening && expandProgress <= 0f && isHardwareAccelerated();
 +        lensUnion.setEmpty();
 +        for (int pass = 0; pass < 2; ++pass) {
 +            final ArrayList<Drop> list = pass == 0 ? backOrder : frontOrder;
